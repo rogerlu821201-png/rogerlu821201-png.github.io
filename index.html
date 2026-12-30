@@ -534,14 +534,18 @@
 </footer>
 
 <script>
-/* 進場：JS 啟動後才把 .rv 先藏起來，捲到視窗內加 .in；JS 沒跑時內容照常可見 */
+/* 進場：JS 啟動後才把 .rv 先藏起來，捲到視窗內加 .in；整塊完全離開畫面才拿掉 .in（捲回去倒放、再進來重播；讀到一半小捲不會閃）。關動畫的人由 CSS 直接顯示。JS 沒跑時內容照常可見 */
 (function () {
   var els = document.querySelectorAll('.rv');
   if (!('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('js');
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    es.forEach(function (e) {
+      var seen = e.intersectionRatio >= 0.12 || (e.rootBounds && e.intersectionRect.height >= e.rootBounds.height * 0.3); // 比畫面高很多的大區塊，比例到不了 0.12，改看露出的高度
+      if (e.isIntersecting && seen) e.target.classList.add('in');
+      else if (!e.isIntersecting) e.target.classList.remove('in');
+    });
+  }, { threshold: [0, 0.01, 0.02, 0.03, 0.05, 0.08, 0.12], rootMargin: '0px 0px -6% 0px' });
   els.forEach(function (el, k) {
     el.style.setProperty('--i', k % 4);
     io.observe(el);
