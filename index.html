@@ -11,23 +11,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="bold.css">
+<link rel="stylesheet" href="desk.css">
 </head>
 <body>
 
 <header class="hero">
-  <p class="hero-kicker rv">作品集</p>
-  <h1 class="rv"><span class="name">Roger</span><span class="role">用 AI 做<br>實用小工具</span></h1>
-  <nav class="hero-nav rv" aria-label="作品">
-    <a href="#money"><b>01</b>豬豬記帳本<span>自己和家人每天在用的記帳網頁</span></a>
-    <a href="#bot"><b>02</b>LINE AI 客服機器人<span>LINE 上的 AI 客服</span></a>
-    <a href="#game"><b>03</b>荒唐江湖<span>AI 當說書人的文字武俠小遊戲</span></a>
-    <a href="#ops"><b>04</b>怎麼上線與維護<span>測試、部署、手機 App 打包的流程</span></a>
+  <div class="poster"><i class="tape"></i><p class="hero-kicker rv">作品集</p><h1 class="rv"><span class="name">Roger</span><span class="role">用 AI 做<br>實用小工具</span></h1></div>
+  <nav class="notes" aria-label="作品">
+    <a class="note-s c0" href="#money"><b>01</b><strong>豬豬記帳本</strong><span>自己和家人每天在用的記帳網頁</span></a>
+    <a class="note-s c1" href="#bot"><b>02</b><strong>LINE AI 客服機器人</strong><span>LINE 上的 AI 客服</span></a>
+    <a class="note-s c2" href="#game"><b>03</b><strong>荒唐江湖</strong><span>AI 當說書人的文字武俠小遊戲</span></a>
+    <a class="note-s c3" href="#ops"><b>04</b><strong>怎麼上線與維護</strong><span>測試、部署、手機 App 打包的流程</span></a>
+    <a class="note-s c4" href="#collab"><b>05</b><strong>與 AI 協作能力</strong><span>我帶一組分工的 AI 做出能上線的東西</span></a>
   </nav>
-  <span class="hero-blob" aria-hidden="true"></span>
+  <div class="desk"><div class="desk-in"><img src="art/desk.svg" alt=""></div></div>
 </header>
 
 <section class="work money" id="money" aria-labelledby="t-money">
-  <div class="work-text">
+  <div class="work-text paper">
+    <img class="pig-corner" src="art/pig.svg" alt="">
     <span class="work-tag rv">作品一・每天都在用</span>
     <h2 id="t-money" class="rv">豬豬<br>記帳本</h2>
     <p class="lead rv">自己和家人每天在用的記帳網頁，打開就知道這個月還能花多少，還有會看帳的 AI 小幫手。</p>
@@ -55,6 +57,11 @@
   </div>
 
   <div class="stage" role="group" aria-label="記帳本示意畫面（假資料）">
+    <img class="prop pg" src="art/pig_fig.svg" alt="">
+    <img class="prop cn" src="art/coins.svg" alt="">
+    <img class="prop rc" src="art/receipt.svg" alt="">
+    <img class="prop rb" src="art/riceball.svg" alt="">
+    <img class="prop pn" src="art/pencil.svg" alt="">
     <figure class="shot s1 rv">
       <div class="phone"><div class="screen" role="img" aria-label="示意：首頁顯示這個月還能花 18,260 元">
         <div class="bar"><span>💰 豬豬記帳本</span><small>示意</small></div>
@@ -210,25 +217,27 @@
       <figcaption>投資卡改版，簿子建議每月放多少</figcaption>
     </figure>
   </div>
-  <span class="bignum" aria-hidden="true">01</span>
+  <p class="swipe">← 左右滑動，看桌上的 8 支手機 →</p>
 </section>
 
 <section class="work bot" id="bot" aria-labelledby="t-bot">
-  <div class="work-text">
-    <span class="work-tag rv">作品二・已暫停</span>
-    <h2 id="t-bot" class="rv">LINE<br>AI 客服<br>機器人</h2>
-    <p class="lead rv">LINE 上的 AI 客服：常見問題自動回答，答不了的整理好轉給真人。做到內部測試階段，目前已暫停開發。</p>
-    <p class="note rv">對話為自己編的示意。</p>
-    <ul class="facts rv">
+  <div class="sign" aria-hidden="true"><i></i><span>休息中</span></div>
+  <img class="prop hp" src="art/headphones.svg" alt="">
+  <div class="board">
+    <div class="work-text">
+      <span class="work-tag rv">作品二・已暫停</span>
+      <h2 id="t-bot" class="rv">LINE<br>AI 客服<br>機器人</h2>
+      <p class="lead rv">LINE 上的 AI 客服：常見問題自動回答，答不了的整理好轉給真人。做到內部測試階段，目前已暫停開發。</p>
+      <p class="note rv">對話為自己編的示意。</p>
+      <ul class="facts rv">
       <li><b>常見問題直接回答</b><span>營業時間、出貨、商品基本資訊，客人一問就回。</span></li>
       <li><b>查訂單</b><span>客人給訂單編號，直接回出貨狀態。</span></li>
       <li><b>聽得懂不同說法</b><span>客人不照格式講也沒關係，用 AI 判斷他想問什麼。</span></li>
       <li><b>答不了轉真人</b><span>把客人已經講過的資料整理好交給客服同仁，客人不用重講一次。</span></li>
     </ul>
-    <p class="tech rv">工具：Claude Code、Google Apps Script、Google 試算表、LINE Messaging API、Claude API</p>
-  </div>
-
-  <div class="talk" role="group" aria-label="客服機器人示意對話（自己編的）">
+      <p class="tech rv">工具：Claude Code、Google Apps Script、Google 試算表、LINE Messaging API、Claude API</p>
+    </div>
+    <div class="talk" role="group" aria-label="客服機器人示意對話（自己編的）">
     <div class="talk-col" role="img" aria-label="示意對話：客人問營業時間並查詢訂單">
       <div class="bub me rv">請問你們週末有開嗎？</div>
       <div class="bub bot rv"><small>客服機器人</small>有的！週六、週日都是 10:00～18:00 營業。</div>
@@ -249,25 +258,27 @@
       <p class="caption rv">自己編的示意對話，不是真實客人的紀錄</p>
     </div>
   </div>
-  <span class="bignum" aria-hidden="true">02</span>
+  </div>
+  <img class="tray" src="art/markers.svg" alt="">
 </section>
 
 <section class="work game" id="game" aria-labelledby="t-game">
-  <div class="work-text">
-    <span class="work-tag rv">作品三・原型試玩中</span>
-    <h2 id="t-game" class="rv">荒唐<br>江湖</h2>
-    <p class="lead rv">文字武俠小遊戲：想做什麼就打什麼，AI 當說書人，也當講道理的裁判。目前原型試玩中。</p>
-    <p class="note rv">對話為自己編的示意。</p>
-    <ul class="facts rv">
+  <div class="scroll">
+    <span class="seal" aria-hidden="true">原型<br>試玩中</span>
+    <div class="work-text">
+      <span class="work-tag rv">作品三・原型試玩中</span>
+      <h2 id="t-game" class="rv">荒唐<br>江湖</h2>
+      <p class="lead rv">文字武俠小遊戲：想做什麼就打什麼，AI 當說書人，也當講道理的裁判。目前原型試玩中。</p>
+      <p class="note rv">對話為自己編的示意。</p>
+      <ul class="facts rv">
       <li><b>想怎麼玩都行</b><span>不用選項，直接打字；跨時代、天馬行空都可以，錯亂就當笑點。</span></li>
       <li><b>裁判講道理</b><span>招式再誇張也要過真實的關：重量、力量、副作用都會算進結果，不會因為打得出來就無敵。</span></li>
       <li><b>知識就是力量</b><span>講得出對的原理，東西就做得成、而且好用；講錯了就會好笑地失敗。</span></li>
       <li><b>角色會成長</b><span>境界、招式、道具與自己發明的東西都會記下來，一路延續。</span></li>
     </ul>
-    <p class="tech rv">工具：Claude Code、Node.js、Supabase、Claude API</p>
-  </div>
-
-  <div class="talk" role="group" aria-label="文字小遊戲示意對話（自己編的）">
+      <p class="tech rv">工具：Claude Code、Node.js、Supabase、Claude API</p>
+    </div>
+    <div class="talk" role="group" aria-label="文字小遊戲示意對話（自己編的）">
     <div class="talk-col" role="img" aria-label="示意對話：玩家想做很厚的護身罩，裁判算出太重，說書人給出新選擇">
       <div class="bub me rv">我要用石頭做一面 50 公分厚的護身罩，隨身帶著！</div>
       <div class="bub bot rv"><small>裁判</small>做得出來，但這面罩子大約重兩噸，你的力氣只能讓它留在原地，沒辦法帶著走。</div>
@@ -282,13 +293,12 @@
       <p class="caption rv">自己編的示意對話</p>
     </div>
   </div>
-  <span class="bignum" aria-hidden="true">03</span>
+  </div>
+  <div class="floor" aria-hidden="true"><img src="art/gourd.svg" alt="" class="gd"><img src="art/sword.svg" alt="" class="sw"></div>
 </section>
 
 <section class="ops" id="ops" aria-labelledby="t-ops">
-  <span class="work-tag rv">作品四・怎麼上線與維護</span>
-  <h2 id="t-ops" class="rv">怎麼上線<br>與維護</h2>
-  <p class="lead rv">記帳本不是做完就丟：每次修改都經過自動測試才會上線，家人每天都在用。這是一般工程團隊的做法，我用 AI 協助、照著做。</p>
+  <div class="ops-top"><div class="ops-head poster"><i class="tape"></i><span class="work-tag rv">作品四・怎麼上線與維護</span><h2 id="t-ops" class="rv">怎麼上線<br>與維護</h2><p class="lead rv">記帳本不是做完就丟：每次修改都經過自動測試才會上線，家人每天都在用。這是一般工程團隊的做法，我用 AI 協助、照著做。</p></div><img class="shelf" src="art/ops.svg" alt=""></div>
   <ol class="steps">
     <li class="rv"><b>01</b><h3>推上去前先測一輪</h3><p>每次要把修改推到 GitHub 之前，本機會先自動跑一輪測試（Git hook）；沒通過就擋下來，推不出去。</p></li>
     <li class="rv"><b>02</b><h3>推上去後再測一次</h3><p>推到 GitHub 後，GitHub Actions 在乾淨的環境再跑一次同樣的測試，不靠「我電腦上可以」。</p></li>
@@ -297,12 +307,105 @@
     <li class="rv"><b>05</b><h3>資料各自獨立</h3><p>資料庫用 Supabase（PostgreSQL），每個人的資料互相看不到；資料表開啟列級安全，只有後端伺服器能存取。</p></li>
   </ol>
   <p class="tech rv">工具：Git、GitHub Actions、Render、Supabase、Node.js</p>
-  <span class="bignum" aria-hidden="true">04</span>
 </section>
 
+<section class="collab" id="collab" aria-labelledby="t-collab">
+  <div class="collab-top">
+    <div class="poster collab-head"><i class="tape"></i><span class="work-tag rv">05・我怎麼和 AI 一起做</span><h2 id="t-collab" class="rv">與 AI<br>協作能力</h2></div>
+    <div class="desk-row" aria-hidden="true"><img src="art/headphones.svg" alt="" class="p-hp"><img src="art/bulb.svg" alt="" class="p-bulb"><img src="art/boba.svg" alt="" class="p-boba"><img src="art/cactus.svg" alt="" class="p-cac"></div>
+  </div>
+
+  <div class="nb">
+    <div class="spread s-a">
+      <article class="page">
+        <h3 class="tab">一句話定位</h3>
+        <p class="lead">我不寫程式，我帶一組分工的 AI 做出可以上線的東西：定方向、訂規矩、做選擇，最後在真實手機上驗收。程式由 AI 撰寫；對結果負責的是我。</p>
+      </article>
+      <article class="page">
+        <h3 class="tab">我怎麼分工</h3>
+        <ul class="roles">
+          <li><b>負責設計的 AI</b>出畫面、配色、圖示的方案與預覽，我看圖選。</li>
+          <li><b>負責開發的 AI</b>照選定的方案寫程式、補測試。</li>
+          <li><b>負責檢查的 AI</b>統籌派工，並另外審查每份交件，找漏洞、對照我訂的規則。</li>
+          <li><b>我</b>定目標、拆任務、決定取捨，並在實機上驗收。</li>
+        </ul>
+        <p class="why"><i>為什麼這樣分</i>一個 AI 同時設計、寫程式、檢查自己，就像自己出題自己改考卷，錯的地方它也看不到。分開之後各自專心，檢查的那個才會真的挑錯；而「要什麼」「好不好」這種判斷，留在我手上。</p>
+      </article>
+    </div>
+
+    <div class="spread s-goal">
+      <article class="page wide">
+        <h3 class="tab">一開始就定好的目標</h3>
+        <p class="intro">每件事開工前，我先定好同一組目標，AI 交件也用這幾條來檢查：</p>
+        <ul class="goals">
+          <li class="g-auto"><b>能自動就自動</b><p>重複的事交給程式做，在工作上我也用 Google Apps Script 把同事每天手動整理的表格流程自動化。不只做事要自動，測試和檢查也是自動的：</p>
+            <ul class="sub">
+              <li><b>自動測試</b>推上去之前本機先跑一輪，推上去之後雲端再跑一輪，沒過就擋下、不會上線。<p class="why"><i>為什麼</i>人工測一定會漏，尤其改了 A 不會想到去測 B；交給程式每次全部跑一遍，壞掉的東西到不了使用者手上。</p></li>
+              <li><b>自動檢查 AI 的工作</b>派給 AI 的任務單少了目標、完成標準或界線，程式會直接擋下不讓派；任務紀錄表格式寫壞了，檢查程式會報錯；回覆裡混進簡體字也會被擋。<p class="why"><i>為什麼</i>AI 做事很快，但會漏、會自己腦補；任務單沒寫清楚，交回來的東西就會偏。用程式在門口擋，比事後一份一份抓省力。</p></li>
+              <li><b>自動巡查</b>AI 在背景工作時，排程會定時檢查有沒有哪個工作中斷了沒人接；文件也定時比對，過期了會被找出來。<p class="why"><i>為什麼</i>中斷的工作不會自己叫，從畫面上看跟「一切正常」長得一樣；不主動巡，發現時往往已經過了好幾個小時。</p></li>
+            </ul>
+            <p class="after">同一個錯犯第二次，我就把它做成自動擋下的關卡，不靠記性。</p>
+            <p class="why"><i>為什麼</i>記性靠不住，人和 AI 都一樣；做成關卡之後，這個錯就不會再發生第三次。</p>
+          </li>
+          <li class="g-once"><b>一次做好</b><p>功能和外觀一起做、相關的地方一起改，不分好幾次回頭補。</p><p class="why"><i>為什麼</i>分開做，每次回頭都要重新理解一次、重新測一次，還容易漏改一處；一次做完反而最快。</p></li>
+          <li class="g-dry"><b>不用重工</b><p>同一件事只有一個來源，共用的部分做成積木，改一處其他地方跟著對。</p><p class="why"><i>為什麼</i>同樣的邏輯散在很多地方，改一個東西就要去很多地方重做，浪費時間；只要漏改一處，畫面就會出現兩個不一樣的數字，而且測試也測不到。</p></li>
+          <li class="g-time"><b>省時間</b><p>用的人步驟越少越好，一次輸入就完成；我自己的時間花在驗收和判斷上，不花在重複勞動上。</p><p class="why"><i>為什麼</i>步驟多，用的人就會懶得用或用錯；我的時間也有限，要留給只有人能做的判斷。</p></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="spread s-case">
+      <h3 class="spread-title">真實案例</h3>
+      <article class="page case"><h4>案例一：預覽正常，實機壓到數字</h4>
+        <dl><dt>發生什麼</dt><dd>手機桌面小工具加了淡色浮水印，設計預覽看起來沒問題。</dd><dt>我怎麼發現</dt><dd>裝到自己的手機上，浮水印蓋到金額。</dd><dt>怎麼處理</dt><dd>請設計 AI 重定位置，來回調整三輪，最後回到原本位置，改用更淡的顏色，數字仍清楚。</dd><dt class="learn">學到</dt><dd class="learn">預覽不等於實機，驗收一定要在真實裝置上做。</dd></dl></article>
+      <article class="page case"><h4>案例二：新寫法在舊手機上會整個失效</h4>
+        <dl><dt>發生什麼</dt><dd>網頁加入深淺色切換，開發 AI 第一版用了較新的色彩寫法，測試全過。</dd><dt>我怎麼發現</dt><dd>負責檢查的 AI 在審查時指出，舊版手機瀏覽器不支援這個寫法，不支援時整組顏色會一起失效。這道審查是我要求每份交件都要過的關卡。</dd><dt>怎麼處理</dt><dd>退回，要求改成相容性較好的寫法，再重新檢查。</dd><dt class="learn">學到</dt><dd class="learn">測試全綠只代表「測到的部分」沒問題；使用者的環境不一定跟測試一樣。</dd></dl></article>
+      <article class="page case"><h4>案例三：同一個「平均」，兩個畫面兩種數字</h4>
+        <dl><dt>發生什麼</dt><dd>記帳本的建議金額，首頁與月報算出的平均不一樣。</dd><dt>我怎麼發現</dt><dd>負責檢查的 AI 覆核時對照兩邊的數字，發現各算各的。</dd><dt>怎麼處理</dt><dd>退回，要求全站共用同一份算法，並加測試確保四個地方結果一致。接著用「突變測試」驗證：故意把關鍵規則拿掉，看測試會不會變紅；會紅，才代表測試真的在守這條規則。</dd><dt class="learn">學到</dt><dd class="learn">同一件事只能有一個來源；不信「測試有過」，要確認測試真的會擋。</dd></dl></article>
+      <article class="page case"><h4>案例四：視覺方向被我退回</h4>
+        <dl><dt>發生什麼</dt><dd>作品集的背景插圖交件後，我覺得太淡，而且「圖是圖、底是底、內容是內容」，三塊沒有融合。</dd><dt>我怎麼發現</dt><dd>看實際樣張，不是看說明。</dd><dt>怎麼處理</dt><dd>不是請 AI 微調，而是把方向整個重提，並允許連色彩風格一起換，要求提出幾個完整方案讓我選。</dd><dt class="learn">學到</dt><dd class="learn">方向不對時，小修只會越修越偏；要說清楚問題在哪，讓 AI 重新發想。</dd></dl></article>
+    </div>
+
+    <div class="spread s-line">
+      <h3 class="spread-title">從 LINE AI 客服學到的想法</h3>
+      <article class="page"><ol class="lessons">
+        <li><b>客人照格式回答是幸運，不是常態。</b>要用語意判斷把客人拉回流程；客人給過的資料不能丟，也不能再問一次。<p class="why"><i>為什麼</i>真實的客人會岔題、會一次講三件事、會用自己的說法；被同一個問題問兩次，客人會覺得沒被重視。</p></li>
+        <li><b>不要靠關鍵字清單追各種講法。</b>要判斷意思，不是列舉講法；單號、電話這類固定格式才適合用規則比對。<p class="why"><i>為什麼</i>講法永遠列不完，每補一個關鍵字等於多造一條路，換個說法就漏，清單只會越來越長、越來越難維護。</p></li>
+        <li><b>功能做成一塊一塊的積木。</b>共用的部分獨立出來，改一塊不必重測別塊；不為單一情境加特例。<p class="why"><i>為什麼</i>一開始為了趕，每個情境各寫一套，結果同一件事散在很多地方：改一個東西要去很多地方重工，浪費時間，而且測試也測不到漏改的那一處。補丁一直加，地基會越來越薄。</p></li>
+        <li><b>讓 AI 照資料回答，不靠它自己想（RAG）。</b>客人問問題時，先從問答庫找出最像的幾則，再交給 AI 比對意思、照資料回答；找不到就說不知道、轉真人。<p class="why"><i>為什麼</i>AI 不知道公司的產品和規定，讓它自由發揮會編出聽起來很對、其實是錯的答案；先查資料再回答，答案才有根據，資料更新了答案也跟著變，不用重新教 AI。</p></li>
+        <li><b>分揀要排成階梯：便宜的先做，AI 最後才用。</b>格式認得出來的（單號、電話）用規則比對；關鍵字或檢索查得到的直接查表；真的要懂意思才分得出來的，才交給 AI。<p class="why"><i>為什麼</i>每呼叫一次 AI 都要錢、要等，而且是每一則訊息都付；先把便宜的那層做滿，才看得見剩下真正接不住的是什麼。</p></li>
+      </ol></article>
+      <article class="page"><ol class="lessons l2" start="6">
+        <li><b>向量搜尋（語意搜尋）。</b>研究過並規劃在搬到新資料庫時，用向量把問答「依意思」而不是「依字面」找出來；客服暫停前還沒實作。<p class="why"><i>為什麼</i>關鍵字只認得一樣的字，客人換個說法就找不到；用意思比對，才接得住各種講法。</p></li>
+        <li><b>規則交給業務端填在表格，程式照表執行。</b>表跟程式不一致，就是程式的缺陷。<p class="why"><i>為什麼</i>最懂規則的是第一線的人，不是寫程式的人；規則寫死在程式裡，每改一條都要找工程師，交接時也沒人看得懂。</p></li>
+        <li><b>測試數量不等於品質。</b>驗收題要來自外部、修法的人沒看過。<p class="why"><i>為什麼</i>修的人看過考題，就會照著考題修，考過了不代表真的會；測試寫得再多，沒測到真實情境也沒用。</p></li>
+        <li><b>要上線，要有授權與成本意識。</b>部署要經過授權，且全部情境測試都過才推；每句對話最多多呼叫一次 AI；客人要找真人時，就把已收集的資料整理好交過去，不再追問。<p class="why"><i>為什麼</i>線上出錯的代價是客人直接看到；AI 每多呼叫一次就多一份錢和等待時間；客人想找真人，通常已經不耐煩了，再追問只會更糟。</p></li>
+      </ol></article>
+    </div>
+
+    <div class="spread s-rules">
+      <article class="page wide">
+        <h3 class="tab">我訂的驗證規矩</h3>
+        <ul class="rules">
+          <li>先寫任務、再派工，交件先看證據再放行。<p class="why"><i>為什麼</i>沒寫下來的任務，中斷了就沒人知道；沒看證據就放行，等於相信「我做好了」這句話。</p></li>
+          <li>實機驗收，不只看預覽與測試結果。<p class="why"><i>為什麼</i>預覽和實機尺寸不一樣，測試也只測得到寫進去的情況；使用者用的是真手機。</p></li>
+          <li>用突變測試檢查測試是不是真的會擋。<p class="why"><i>為什麼</i>測試「全部通過」也可能是因為它根本沒在檢查；故意弄壞看它會不會紅，才知道它有沒有用。</p></li>
+          <li>另派一個 AI 做獨立檢查，不讓寫程式的人自己判自己。<p class="why"><i>為什麼</i>寫的人有盲點，自己檢查很容易「看起來都對」。</p></li>
+          <li>要求 AI 說「改好了」時，附上讀回的證據（哪一行、哪個版本）。<p class="why"><i>為什麼</i>AI 有時會說改好了但其實沒存進去，讀回來才算數。</p></li>
+          <li>承認程式是 AI 寫的；我的價值在於判斷哪裡不對，並且讓它改到對。</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+  <div class="desk-row low" aria-hidden="true"><img src="art/keyboard.svg" alt="" class="p-kb"><img src="art/pencil.svg" alt="" class="p-pn"><img src="art/riceball.svg" alt="" class="p-rb"></div>
+</section>
+
+
 <footer class="contact" id="contact">
-  <h2 class="rv">聯絡</h2>
-  <a class="email rv" href="mailto:rogerlu821201@gmail.com">rogerlu821201@gmail.com</a>
+  <div class="postcard">
+    <div class="pc-left"><h2 class="rv">聯絡</h2><p class="pc-line">寫信給我：</p><a class="email rv" href="mailto:rogerlu821201@gmail.com">rogerlu821201@gmail.com</a></div>
+    <div class="pc-right" aria-hidden="true"><div class="stamp"><img src="art/pig.svg" alt=""></div><img class="postmark" src="art/postmark.svg" alt=""></div>
+  </div>
 </footer>
 
 <script>
