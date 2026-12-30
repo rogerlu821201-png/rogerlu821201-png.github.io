@@ -19,10 +19,11 @@
   <div class="poster"><i class="tape"></i><p class="hero-kicker rv">作品集</p><h1 class="rv"><span class="name">Roger</span><span class="role">用 AI 做<br>實用小工具</span></h1></div>
   <nav class="notes" aria-label="作品">
     <a class="note-s c0" href="#money"><b>01</b><strong>豬豬記帳本</strong><span>自己和家人每天在用的記帳網頁</span></a>
-    <a class="note-s c1" href="#bot"><b>02</b><strong>LINE AI 客服機器人</strong><span>LINE 上的 AI 客服</span></a>
-    <a class="note-s c2" href="#game"><b>03</b><strong>荒唐江湖</strong><span>AI 當說書人的文字武俠小遊戲</span></a>
-    <a class="note-s c3" href="#ops"><b>04</b><strong>怎麼上線與維護</strong><span>測試、部署、手機 App 打包的流程</span></a>
-    <a class="note-s c4" href="#collab"><b>05</b><strong>與 AI 協作能力</strong><span>我帶一組分工的 AI 做出能上線的東西</span></a>
+    <a class="note-s c5" href="#report"><b>02</b><strong>月報、投資分析與市場監控台</strong><span>記帳資料變成月報，加上持股與市場監控</span></a>
+    <a class="note-s c1" href="#bot"><b>03</b><strong>LINE AI 客服機器人</strong><span>LINE 上的 AI 客服</span></a>
+    <a class="note-s c2" href="#game"><b>04</b><strong>荒唐江湖</strong><span>AI 當說書人的文字武俠小遊戲</span></a>
+    <a class="note-s c3" href="#ops"><b>05</b><strong>怎麼上線與維護</strong><span>測試、部署、手機 App 打包的流程</span></a>
+    <a class="note-s c4" href="#collab"><b>06</b><strong>與 AI 協作能力</strong><span>我帶一組分工的 AI 做出能上線的東西</span></a>
   </nav>
   <div class="desk"><div class="desk-in"><img src="art/desk.svg" alt=""></div></div>
 </header>
@@ -220,12 +221,135 @@
   <p class="swipe">← 左右滑動，看桌上的 8 支手機 →</p>
 </section>
 
+<section class="mplus" id="report" aria-labelledby="t-mp">
+  <div class="mp-top">
+    <div class="poster mp-head"><i class="tape"></i><span class="work-tag rv">作品二・接著記帳本的資料</span><h2 id="t-mp" class="rv">月報、投資分析<br>與市場監控台</h2>
+      <p class="mp-lead">把分散在各處的行情、新聞與自己的收支，自動收進一個地方、整理成看得懂的判斷；資料來源出問題時，老實顯示「這裡缺資料」，不默默給一個看起來正常的數字。程式由 AI 撰寫；要看什麼、怎麼判斷、出錯時怎麼處理，是我定的需求，也由我驗收。</p></div>
+    <div class="mp-mon" role="group" aria-label="市場監控台示意畫面">
+      <div class="mp-screen">
+        <div class="mp-alert"><b>警示</b><span>示範 ETF B 報價延遲，已標註時間</span></div>
+        <div class="mp-grid">
+          <div class="mp-tile"><h5>持股</h5><p class="mp-big">示範 ETF A</p><p class="mp-num">100.00 <em class="up">▲ 0.8%</em></p><p class="mp-num">示範 ETF B <em class="dn">▼ 0.3%</em></p></div>
+          <div class="mp-tile"><h5>大盤與指標</h5><svg viewBox="0 0 120 40" aria-hidden="true"><polyline points="0,30 15,26 30,28 45,18 60,22 75,12 90,16 105,8 120,10" fill="none" stroke="#7be0a8" stroke-width="3" stroke-linejoin="round"/></svg><p class="mp-num">示意走勢</p></div>
+          <div class="mp-tile"><h5>成分股熱力圖</h5><div class="mp-heat" aria-hidden="true"><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h2"></i><i class="h5"></i><i class="h1"></i><i class="h3"></i></div></div>
+          <div class="mp-tile"><h5>即時標題流</h5><div class="mp-lines" aria-hidden="true"><i class="hl"></i><i></i><i class="hl"></i><i></i></div></div>
+          <div class="mp-tile"><h5>今日新聞整理</h5><p class="mp-chips"><em class="up">正面</em><em class="dn">負面</em><em class="nu">中性</em></p></div>
+          <div class="mp-tile"><h5>策略</h5><p class="mp-num">只描述現況</p><p class="mp-num">不給買賣建議</p></div>
+        </div>
+      </div>
+      <div class="mp-stand" aria-hidden="true"></div>
+      <p class="mp-cap">示意畫面：示範 ETF、數字都是假的</p>
+    </div>
+  </div>
+  <div class="mp-desk" aria-hidden="true"><img src="art/pig.svg" alt="" class="m-pig"><img src="art/coins.svg" alt="" class="m-coin"><img src="art/receipt.svg" alt="" class="m-rec"><img src="art/pencil.svg" alt="" class="m-pn"></div>
+  <div class="mp-folders">
+    <details class="mp-fold" open>
+      <summary><span class="mp-n">1</span><span class="mp-t">資訊從哪來<small>股價、新聞、指標、成分股、自動收集</small></span></summary>
+      <div class="mp-page"><ul class="cols">
+<li><b>股價</b>：全部是免費或公開的資料。盤中先用即時行情服務，抓不到就換證交所即時價，再不行換 Yahoo 財經（會標「延遲」並顯示報價時間）；盤後用證交所前一個交易日收盤。同一檔股票短時間內只抓一次。<p class="why"><i>為什麼</i>單一來源一定有掛的時候，尤其雲端主機常被對方擋；排好備援順序，前一個沒抓到才換下一個，而且誠實標示「這是延遲的」，不假裝即時。短時間不重複抓，是避免每開一頁就打一次對方的伺服器。</p></li>
+<li><b>新聞</b>：證交所與櫃買中心的公開資料（重大訊息、除權息預告等）、中央社財經與科技 RSS、美國聯準會的公開消息，以及幾個新聞網站的標題（只存標題與連結）。<p class="why"><i>為什麼</i>只用公開、可查證的來源，每一則都能點回原文；來源名單固定，不是網路上抓到什麼就收什麼。</p></li>
+<li><b>大盤與總經指標</b>：加權指數、美股主要指數、恐慌指數、美國十年期公債殖利率、美元兌台幣，每個指標附近一個月的迷你走勢。<p class="why"><i>為什麼</i>看持股之前，先知道今天整個市場的氣氛；迷你走勢讓人一眼分辨「只是今天跳一下」還是「持續在走」。</p></li>
+<li><b>ETF 成分股與類股指數</b>：成分股名單與比重來自投信公開資料，類股指數來自證交所。<p class="why"><i>為什麼</i>持有 ETF 的人真正關心的是「裡面的成分股今天怎麼了」，所以往下拆到成分股與所屬類股，而不是只看 ETF 自己的漲跌。</p></li>
+<li><b>怎麼自動收集</b>：伺服器上有一個每小時準時敲門的鬧鐘，每次檢查有沒有該做的事：每天整理一次新聞、新帳期開始時產生月報分析、該通知的就通知。抓回來的資料各自有快取與逾時。<p class="why"><i>為什麼</i>靠人想到才去更新，一定會忘，交給排程我就不用記得。每個來源獨立逾時、獨立失敗，一個掛了只少那一份，不會拖垮整批；快取是為了不對公開伺服器做無謂的重複請求。</p></li>
+</ul></div>
+    </details>
+    <details class="mp-fold" open>
+      <summary><span class="mp-n">2</span><span class="mp-t">月報：怎麼分析<small>我的財務掌控分析：怎麼拿資料、怎麼給 AI、我怎麼評判</small></span></summary>
+      <div class="mp-page"><p>原則：<b>數字由程式算，AI 只負責把已經算好的數字寫成白話，而且寫完還要過程式檢查。</b></p>
+<p class="why"><i>為什麼</i>AI 很會寫文章，但自己算數字會算錯，或每次算出來不一樣，還會寫出聽起來合理、其實對不上的內容。所以把「算」和「寫」分開：算的部分是一般程式，可以測試、可以重現；AI 只做程式做不好的那一步。</p>
+
+<h4 class="mp-h">月報：我的財務掌控分析</h4>
+<p><b>1. 怎麼拿資料</b>：月報讀這幾種資料：記帳紀錄（本期與前兩期）、收入、存款、小存款簿（每月預留的錢）、信用卡帳單、存錢目標、月底對帳，以及投資（持股、買賣、配息）與即時報價。報價抓不到時月報照常產出，只是投資那一段少一塊。</p><p class="why"><i>為什麼</i>財務是「花費、存款、投資」三塊連在一起的事，只看其中一塊會誤判，例如花費正常但保命錢不夠。讀的資料來源各自獨立，單一來源失敗不拖垮整份報告。</p>
+<p><b>2. 怎麼交給 AI</b>：程式先把全部數字算好，再整理成一份事實清單交給 AI。清單裡連「這個人現在該先講什麼」都是程式先判斷好的：先看保命錢夠不夠、薪水每期有沒有剩，再決定重點放在補保命錢、還是維持現況與投入節奏。AI 的工作只是照這個結論寫成白話，數字照抄、不自己算。</p><p class="why"><i>為什麼</i>讓 AI 自己算，會算錯、也會前後不一致；判斷交給程式，同樣的數字就一定得到同樣的結論，也才寫得出測試去守。</p>
+<p><b>3. 同一份數字，每個地方看到一樣</b>：首頁、月報、「小豬助理」（記帳本裡的 AI 問答）讀的是同一套算法，不是各算各的。月報算好的數字，小豬直接沿用。</p><p class="why"><i>為什麼</i>同一件事如果散在好幾個地方各算一次，改一處就要去很多地方重工，漏一處畫面就出現兩個不一樣的數字，而且測試也測不到。所以同一個數字只留一套算法；例如小存款簿的「平均繳多少、建議每月放多少」，就是收成一處，月報與小豬共用。</p>
+<p><b>4. 我怎麼評判</b>（這些是我定的標準，寫進程式與測試）：</p>
+<ul>
+<li><b>先看保命錢夠不夠，再談投入</b>：可自由使用的存款要先撐得住至少 6 個月的一般花費；不夠時，建議是「先補保命錢」，不是加碼。存錢目標裡的錢不算保命錢。<p class="why"><i>為什麼</i>投資是拿「用不到的錢」去做的。生活的底線沒顧好就加碼，一旦臨時要用錢，只能在最壞的時間點賣出。</p></li>
+<li><b>薪水有沒有剩，看前幾期的平均，不看進行中這一期</b>。<p class="why"><i>為什麼</i>月中一筆大支出就讓當期的結論正負跳來跳去，建議也跟著亂跳；看完整的前幾期才穩定、才有參考價值。</p></li>
+<li><b>回顧與提醒只看最近一季，全部歷史放另一頁</b>。<p class="why"><i>為什麼</i>太舊的資料會稀釋現況，拿很久以前的紀錄來對比，只會讓人覺得被翻舊帳；要看全部的人，點進另一頁就有。</p></li>
+<li><b>改了算法，存著的舊資料要重算</b>：舊的月報建議按「重新分析」就用新方式重寫；舊的判斷與文字，快取會跟著程式版本自動作廢。<p class="why"><i>為什麼</i>新舊算法混在同一個畫面，會讓人搞不清楚數字為什麼前後不一樣。</p></li>
+<li><b>行情數字看起來怪，不等於資料錯，要先找第二個來源；真正會出事的是缺值</b>（細節見最後一節）。</li>
+<li><b>月報只整理給我參考，不是買賣建議</b>：投資的部分只描述現況與投入節奏；AI 的文字若出現買賣類字眼就整段不採用。<p class="why"><i>為什麼</i>我不是投資顧問，也不希望工具替我下決定；它的責任是把事實擺清楚，決定留給人。</p></li>
+</ul>
+
+<h4 class="mp-h">月報產出的方式</h4>
+<ul>
+<li>一個帳期結束後，程式先統計：各分類花費、與上期比較、固定支出、存款與對帳差額、目標進度、投資現況。<p class="why"><i>為什麼</i>這些都是算得出標準答案的事，用程式算才對得準，也讓 AI 建議有扎實的數字可以引用。</p></li>
+<li>每個帳期只問一次 AI、存起來，要「重新分析」才會再問。<p class="why"><i>為什麼</i>每次打開都重新問，既花錢、又讓同一份月報前後說法不同；存起來才穩定。</p></li>
+<li>新帳期開始的凌晨，系統自己產生上一期的分析，早上才推播通知；寫失敗，下一個小時自動再試。<p class="why"><i>為什麼</i>半夜不打擾人，但事情要有人接；失敗不靠人發現，下個小時自己補。</p></li>
+</ul>
+
+</div>
+    </details>
+    <details class="mp-fold" open>
+      <summary><span class="mp-n">3</span><span class="mp-t">持股健康度與新聞整理<small>只描述位置、不預測；AI 回傳的東西要過檢查</small></span></summary>
+      <div class="mp-page"><h4 class="mp-h">持股健康度</h4>
+<p>從幾個面向看，只描述位置、不預測：</p>
+<ul>
+<li><b>水位</b>：投資占整體資產的比例。</li>
+<li><b>安全線</b>：可自由使用的存款，夠不夠支撐一段時間的一般花費。</li>
+<li><b>價格位置</b>：現價相對於平均成本、長期均線、近一年高點的位置。</li>
+<li><b>投入節奏</b>：依前面幾項與收支剩餘，給「先補安全線」或「維持原本節奏」這類方向。</li>
+</ul>
+<p class="why"><i>為什麼</i>先看「錢夠不夠」再看「股價在哪」，順序是刻意的，存款不夠時，談再多進場時機都沒意義。畫面上也明寫「只描述位置、不預測」，不建議賣出或換股。</p>
+
+<h4 class="mp-h">新聞整理</h4>
+<ul>
+<li>程式先把當天素材整理成事實（例如指數收盤、漲跌）；AI 再從素材中挑出與持有標的有關的新聞，標上正面、負面，並指出可能影響的 ETF、成分股或產業。</li>
+<li>AI 回傳的東西要過程式檢查：標籤必須在固定選項內、引用的代號與編號必須真的存在；文字不可含買賣類字眼，文字裡出現的每個數字都必須能在程式算好的事實裡找到。沒通過的整段退回，改用內建模板。</li>
+<li>篇數、來源數、占比全由程式計算，AI 自己帶的數字一律不看；「熱門話題」要同時達到一定篇數與一定來源數，不是一兩篇就算。</li>
+</ul>
+<p class="why"><i>為什麼</i>AI 容易講得很肯定。每一道檢查都是在防它編數字、亂指方向、或把新聞講成「該買」「該賣」。沒過就用模板，寧可少一點內容，也不放過一個錯的。「多個來源才算熱門」是避免單一篇文章被當成市場共識。</p>
+
+<h4 class="mp-h">標題標亮與 AI 複核</h4>
+<ul>
+<li>即時標題先用名單比對：標題提到我持有的 ETF、它的成分股、所屬類股，就標亮。名單全來自資料（投信的成分股、證交所的類股表），沒有手寫的講法清單。</li>
+<li>新進來的標題再交給 AI 看一次：<b>拿掉誤標</b>（例如年份剛好等於股票代號），<b>補上漏標</b>（像「費半重挫」這類大盤消息），並判斷對持有的 ETF 是利多、利空或中性。遇到市場用語就記進「補詞表」，下次名字比對直接認得。</li>
+<li>AI 掛了或出錯，什麼都不改，畫面退回純名字比對。</li>
+</ul>
+<p class="why"><i>為什麼</i>名字比對便宜、快、可預測，但會誤標也會漏標；AI 懂意思但貴又慢。所以排成階梯：便宜的先做，AI 只處理剩下的灰色地帶，而且只看新標題、有最小間隔，成本可控。AI 複核是「加分」不是「必要」，壞了不影響基本功能。</p></div>
+    </details>
+    <details class="mp-fold" open>
+      <summary><span class="mp-n">4</span><span class="mp-t">市場監控台<small>一頁看完：六格＋警示列</small></span></summary>
+      <div class="mp-page"><p>給電腦寬螢幕用的一頁式儀表板，最上方是警示列。第一頁六格：</p>
+<ul class="cols">
+<li><b>持股</b>：每檔現價、漲跌、報價時間與當日區間，加上我的總市值與損益。</li>
+<li><b>大盤與美股指標</b>：加迷你走勢與恐慌指數分區量表。</li>
+<li><b>成分股熱力圖</b>：持有 ETF 的成分股今天各自怎麼走、哪些類股影響最大。</li>
+<li><b>即時標題流</b>：財經與科技新聞標題，與持股相關的標亮。</li>
+<li><b>今日新聞整理</b>：前面說的正負面與影響標註。</li>
+<li><b>策略</b>：技術線現況與加碼節奏的目前狀態，只呈現現況，不給賣出或換股建議。</li>
+</ul>
+<p>第二頁放「話題與聲量」、類股指數小卡與散戶動向。</p>
+<p class="why"><i>為什麼</i>資訊散在好幾個網站，看一輪要開好幾個分頁；放在同一頁一眼看完。每一格是各自獨立的積木，任何一格壞掉只讓那一格變色，不拖垮整頁。</p>
+<ul>
+<li><b>即時更新</b>：頁面定時自動重抓；盤中頻繁，盤後放慢。標題流每隔幾分鐘才重抓，歷史走勢更久才重抓。<p class="why"><i>為什麼</i>盤中數字在動，需要常更新；盤後與假日沒必要，放慢可以省對方伺服器與自己的資源。不同資料變動速度不同，更新頻率各自設定。</p></li>
+<li><b>警示列</b>：只放程式立刻判斷得出來的事：缺值、延遲、單日大幅波動、恐慌指數異常。顏色只分「壞掉了（缺值）」與「要留意」。<p class="why"><i>為什麼</i>監控台的重點是「哪裡不對勁」，所以把問題集中放最上面；顏色只代表一件事，看到就知道是哪一類。</p></li>
+</ul></div>
+    </details>
+    <details class="mp-fold" open>
+      <summary><span class="mp-n">5</span><span class="mp-t">資料品質與防呆<small>缺值就是缺值、來源掛了怎麼辦</small></span></summary>
+      <div class="mp-page"><p>我訂的原則：<b>行情數字看起來怪，不等於資料錯，先找第二個來源對照；真正會出事的是「缺值」。</b></p>
+<p class="why"><i>為什麼</i>市場本來就會暴漲暴跌，遇到怪數字就當錯誤去擋，會把真實行情誤殺；但數字「缺了卻被默默補一個看起來正常的值」，使用者毫無警覺，反而最危險。</p>
+<ul class="cols">
+<li><b>缺值就是缺值</b>：抓不到報價的那檔，市值與損益顯示缺值並進警示列，不拿買進價冒充；只要有一檔沒報價，整組總市值就顯示缺值，不給一個少算的加總。<p class="why"><i>為什麼</i>少算一檔的總數看起來合理，但其實是錯的；寧可顯示「缺」，也不給一個不完整卻看似完整的數字。</p></li>
+<li><b>某天收盤是空的</b>：Yahoo 偶爾少某一天，改用證交所的收盤補上；證交所一時抓不到先重試一次；真的補不到就不亂編，過一陣子再試，並在圖上寫出缺哪一天。<p class="why"><i>為什麼</i>均線與加碼判斷都吃每日收盤，少一天會讓判斷悄悄偏掉；用第二個來源補，補不到就誠實標示。</p></li>
+<li><b>來源掛掉的退路</b>：指標抓失敗，先沿用上一次的好值並標「延遲」與時間，過久才改成「抓不到」並寫出原因（逾時、被拒絕）；失敗後一段時間內不連環重打。<p class="why"><i>為什麼</i>偶發連線失敗很常見，不該讓整排變空白嚇人；但舊值也不能無限期沿用。連環重打只會加重對方負擔，也讓自己的日誌被洗版。</p></li>
+<li><b>不誤報</b>：美股收盤後手上已是最近一次收盤值，就不標延遲、不出警示。<p class="why"><i>為什麼</i>假警報看多了，人就不看警報；警示只在真的有事時才出現才有價值。</p></li>
+<li><b>每個格子獨立失敗</b>：每一格讀取都有逾時上限與預設值。<p class="why"><i>為什麼</i>整頁因為一個來源掛掉就打不開，等於監控台自己先壞掉，失去存在意義。</p></li>
+<li><b>AI 壞了也不卡</b>：標題複核、新聞整理、月報建議，AI 沒回應或沒通過檢查時，都退回程式內建的做法。<p class="why"><i>為什麼</i>AI 服務也會斷線、會拒答；它只能是加分項，不能是單點故障。</p></li>
+</ul>
+<p>以上這些都有自動測試守著，每次推上去前後各跑一輪，沒過就擋下。</p></div>
+    </details>
+  </div>
+</section>
+
 <section class="work bot" id="bot" aria-labelledby="t-bot">
   <div class="sign" aria-hidden="true"><i></i><span>休息中</span></div>
   <img class="prop hp" src="art/headphones.svg" alt="">
   <div class="board">
     <div class="work-text">
-      <span class="work-tag rv">作品二・已暫停</span>
+      <span class="work-tag rv">作品三・已暫停</span>
       <h2 id="t-bot" class="rv">LINE<br>AI 客服<br>機器人</h2>
       <p class="lead rv">LINE 上的 AI 客服：常見問題自動回答，答不了的整理好轉給真人。做到內部測試階段，目前已暫停開發。</p>
       <p class="note rv">對話為自己編的示意。</p>
@@ -266,7 +390,7 @@
   <div class="scroll">
     <span class="seal" aria-hidden="true">原型<br>試玩中</span>
     <div class="work-text">
-      <span class="work-tag rv">作品三・原型試玩中</span>
+      <span class="work-tag rv">作品四・原型試玩中</span>
       <h2 id="t-game" class="rv">荒唐<br>江湖</h2>
       <p class="lead rv">文字武俠小遊戲：想做什麼就打什麼，AI 當說書人，也當講道理的裁判。目前原型試玩中。</p>
       <p class="note rv">對話為自己編的示意。</p>
@@ -298,7 +422,7 @@
 </section>
 
 <section class="ops" id="ops" aria-labelledby="t-ops">
-  <div class="ops-top"><div class="ops-head poster"><i class="tape"></i><span class="work-tag rv">作品四・怎麼上線與維護</span><h2 id="t-ops" class="rv">怎麼上線<br>與維護</h2><p class="lead rv">記帳本不是做完就丟：每次修改都經過自動測試才會上線，家人每天都在用。這是一般工程團隊的做法，我用 AI 協助、照著做。</p></div><img class="shelf" src="art/ops.svg" alt=""></div>
+  <div class="ops-top"><div class="ops-head poster"><i class="tape"></i><span class="work-tag rv">作品五・怎麼上線與維護</span><h2 id="t-ops" class="rv">怎麼上線<br>與維護</h2><p class="lead rv">記帳本不是做完就丟：每次修改都經過自動測試才會上線，家人每天都在用。這是一般工程團隊的做法，我用 AI 協助、照著做。</p></div><img class="shelf" src="art/ops.svg" alt=""></div>
   <ol class="steps">
     <li class="rv"><b>01</b><h3>推上去前先測一輪</h3><p>每次要把修改推到 GitHub 之前，本機會先自動跑一輪測試（Git hook）；沒通過就擋下來，推不出去。</p></li>
     <li class="rv"><b>02</b><h3>推上去後再測一次</h3><p>推到 GitHub 後，GitHub Actions 在乾淨的環境再跑一次同樣的測試，不靠「我電腦上可以」。</p></li>
@@ -311,7 +435,7 @@
 
 <section class="collab" id="collab" aria-labelledby="t-collab">
   <div class="collab-top">
-    <div class="poster collab-head"><i class="tape"></i><span class="work-tag rv">05・我怎麼和 AI 一起做</span><h2 id="t-collab" class="rv">與 AI<br>協作能力</h2></div>
+    <div class="poster collab-head"><i class="tape"></i><span class="work-tag rv">06・我怎麼和 AI 一起做</span><h2 id="t-collab" class="rv">與 AI<br>協作能力</h2></div>
     <div class="desk-row" aria-hidden="true"><img src="art/headphones.svg" alt="" class="p-hp"><img src="art/bulb.svg" alt="" class="p-bulb"><img src="art/boba.svg" alt="" class="p-boba"><img src="art/cactus.svg" alt="" class="p-cac"></div>
   </div>
 
@@ -422,6 +546,10 @@
     io.observe(el);
   });
 })();
+</script>
+<script>
+/* 02 折疊：手機只開第一個，桌機全開；沒有 JS 時全部展開 */
+(function(){if(window.matchMedia('(max-width:899px)').matches){document.querySelectorAll('.mp-fold').forEach(function(d,i){if(i>0)d.removeAttribute('open')})}})();
 </script>
 </body>
 </html>
