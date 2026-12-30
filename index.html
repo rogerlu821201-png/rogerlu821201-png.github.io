@@ -21,6 +21,7 @@
     <a href="#money"><b>01</b>豬豬記帳本<span>自己和家人每天在用的記帳網頁</span></a>
     <a href="#bot"><b>02</b>LINE AI 客服機器人<span>LINE 上的 AI 客服</span></a>
     <a href="#game"><b>03</b>荒唐江湖<span>AI 當說書人的文字武俠小遊戲</span></a>
+    <a href="#ops"><b>04</b>怎麼上線與維護<span>測試、部署、手機 App 打包的流程</span></a>
   </nav>
   <span class="hero-blob" aria-hidden="true"></span>
 </header>
@@ -36,13 +37,18 @@
       <li><b>信用卡帳單</b><span>刷卡自動算進對的那一期帳單，首頁列出這期每張卡要繳多少。</span></li>
       <li><b>發薪日分配</b><span>薪水進來時，照設定好的金額分給房租、保險、旅遊等用途，剩下的才是能花的。</span></li>
       <li><b>存錢目標</b><span>設定目標金額，看得到存了多少、還差多少。</span></li>
-      <li><b>投資紀錄</b><span>記錄買進與配息，看線圖、成本，到了加碼時機會提醒。</span></li>
+      <li><b>投資紀錄</b><span>記錄買進與配息，看線圖、成本，到了加碼時機會提醒。首頁的投資卡一眼看到自己那一份的市值與損益，合買的全部金額收成一行。</span></li>
       <li><b>投資線圖</b><span>買進點、成本線、配息日都標在圖上，旁邊用白話說明現在大概在哪個位置。</span></li>
+      <li><b>簿子建議每月放多少</b><span>月報照最近幾次實際繳出的平均，建議每本簿子每月該放多少；只是建議，不會自動改設定。</span></li>
+      <li><b>手機桌面小工具「錢糰」</b><span>Android 手機桌面上直接看到還能花多少、每天可花多少，點一下就能記一筆；沒網路時顯示上次的數字。</span></li>
+      <li><b>深色、淺色三選一</b><span>網頁和手機小工具都能選跟著手機、淺色或深色，選了馬上換。</span></li>
+      <li><b>杏桃奶油配色與小豬</b><span>全站換成杏桃加奶油白的柔和配色，首頁的小豬會隨剩下的錢變表情。</span></li>
       <li><b>每月財務報告</b><span>每個月底整理存款與投資，提醒存款夠不夠、有沒有該留的備用金。</span></li>
       <li><b>附近有什麼</b><span>用手機定位看附近的藝文活動，也能找附近的吃的、玩的。</span></li>
       <li><b>決定不了就轉</b><span>吃什麼、做什麼、去哪裡，從附近的店家和景點抽一個；也能自己編轉盤。</span></li>
       <li><b>AI 小幫手「小豬」</b><span>用講的問自己的帳；拍收據或帳單截圖，它會幫忙填好一筆。</span></li>
       <li><b>手機通知</b><span>忘了記帳、預算快用完、發薪日，都會推播提醒。</span></li>
+      <li><b>收入一筆一筆記</b><span>打工、獎金進來就記一筆，自動算進對的那個月。</span></li>
       <li><b>多人使用</b><span>每個人有自己的帳號和資料，互相看不到。</span></li>
     </ul>
     <p class="tech rv">工具：Claude Code、Node.js、Supabase、Render、Claude API</p>
@@ -168,15 +174,50 @@
       </div></div>
       <figcaption>附近與轉盤：決定不了就轉</figcaption>
     </figure>
+
+    <figure class="shot s7 rv">
+      <div class="phone"><div class="screen" role="img" aria-label="示意：手機桌面小工具顯示還能花多少，以及外觀三選一">
+        <div class="bar"><span>📱 桌面小工具</span><small>示意</small></div>
+        <div class="widget" aria-hidden="true">
+          <div class="w-top"><span>🐷 還能花</span><span class="w-coin">＋</span></div>
+          <div class="w-big">$18,260</div>
+          <div class="w-sub">每天可花 $1,014</div>
+        </div>
+        <div class="a-card">
+          <h4>🎨 外觀</h4>
+          <div class="seg" aria-hidden="true"><span>跟著手機</span><span class="on">淺色</span><span>深色</span></div>
+          <p>選了馬上換，網頁和小工具一起。</p>
+        </div>
+      </div></div>
+      <figcaption>桌面小工具與深淺色切換</figcaption>
+    </figure>
+
+    <figure class="shot s8 rv">
+      <div class="phone"><div class="screen" role="img" aria-label="示意：首頁投資卡與簿子建議每月放多少">
+        <div class="bar"><span>📊 投資卡・簿子建議</span><small>示意</small></div>
+        <div class="a-card">
+          <h4>🙋 我的份市值</h4>
+          <div class="row"><b class="big-n">$86,400</b><span class="pill-good">+$6,400・+8.0%</span></div>
+          <div class="row sm"><span>🤝 合買全部 $172,800</span><span>+$12,800</span></div>
+        </div>
+        <div class="a-card">
+          <h4>📒 本月建議</h4>
+          <div class="row"><span class="l">房租簿<small>最近 6 次平均</small></span><b>建議 $15,000</b></div>
+          <div class="row"><span class="l">旅遊簿<small>至少繳過 3 次才會估</small></span><b>建議 $2,800</b></div>
+          <p>只是建議，不會自動改你的設定。</p>
+        </div>
+      </div></div>
+      <figcaption>投資卡改版，簿子建議每月放多少</figcaption>
+    </figure>
   </div>
   <span class="bignum" aria-hidden="true">01</span>
 </section>
 
 <section class="work bot" id="bot" aria-labelledby="t-bot">
   <div class="work-text">
-    <span class="work-tag rv">作品二・內部測試中</span>
+    <span class="work-tag rv">作品二・已暫停</span>
     <h2 id="t-bot" class="rv">LINE<br>AI 客服<br>機器人</h2>
-    <p class="lead rv">LINE 上的 AI 客服：常見問題自動回答，答不了的整理好轉給真人。目前內部測試中。</p>
+    <p class="lead rv">LINE 上的 AI 客服：常見問題自動回答，答不了的整理好轉給真人。做到內部測試階段，目前已暫停開發。</p>
     <p class="note rv">對話為自己編的示意。</p>
     <ul class="facts rv">
       <li><b>常見問題直接回答</b><span>營業時間、出貨、商品基本資訊，客人一問就回。</span></li>
@@ -242,6 +283,21 @@
     </div>
   </div>
   <span class="bignum" aria-hidden="true">03</span>
+</section>
+
+<section class="ops" id="ops" aria-labelledby="t-ops">
+  <span class="work-tag rv">作品四・怎麼上線與維護</span>
+  <h2 id="t-ops" class="rv">怎麼上線<br>與維護</h2>
+  <p class="lead rv">記帳本不是做完就丟：每次修改都經過自動測試才會上線，家人每天都在用。這是一般工程團隊的做法，我用 AI 協助、照著做。</p>
+  <ol class="steps">
+    <li class="rv"><b>01</b><h3>推上去前先測一輪</h3><p>每次要把修改推到 GitHub 之前，本機會先自動跑一輪測試（Git hook）；沒通過就擋下來，推不出去。</p></li>
+    <li class="rv"><b>02</b><h3>推上去後再測一次</h3><p>推到 GitHub 後，GitHub Actions 在乾淨的環境再跑一次同樣的測試，不靠「我電腦上可以」。</p></li>
+    <li class="rv"><b>03</b><h3>通過才自動部署</h3><p>測試通過，網站才會自動更新到 Render；沒通過就不會上線，舊版照常運作。</p></li>
+    <li class="rv"><b>04</b><h3>手機 App 打標籤自動出安裝檔</h3><p>Android 小工具打上版本標籤後，CI 自動建置、簽章並發布到 GitHub Release，附校驗碼，簽章金鑰存在 GitHub 的保密設定裡。</p></li>
+    <li class="rv"><b>05</b><h3>資料各自獨立</h3><p>資料庫用 Supabase（PostgreSQL），每個人的資料互相看不到；資料表開啟列級安全，只有後端伺服器能存取。</p></li>
+  </ol>
+  <p class="tech rv">工具：Git、GitHub Actions、Render、Supabase、Node.js</p>
+  <span class="bignum" aria-hidden="true">04</span>
 </section>
 
 <footer class="contact" id="contact">

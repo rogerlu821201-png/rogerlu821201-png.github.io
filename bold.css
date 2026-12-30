@@ -116,12 +116,12 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
 /* 桌機：滿寬、不對稱 */
 @media (min-width: 1024px) {
-  .hero-nav { grid-template-columns: repeat(3, 1fr); gap: 0 36px; border-top: 0; }
+  .hero-nav { grid-template-columns: repeat(4, 1fr); gap: 0 28px; border-top: 0; }
   .hero-nav a:first-child, .hero-nav a { border-top: 3px solid var(--ink); }
   .hero .role { margin-left: 12vw; }
   .work { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4vw; min-height: 100vh; }
   .work.money .work-text { padding-top: 4vh; }
-  .stage { display: block; height: 124rem; max-width: none; }
+  .stage { display: block; height: 150rem; max-width: none; }
   .stage .shot { position: absolute; width: 19.5rem; }
   .stage .s1 { left: 6%; top: 2rem; rotate: -7deg; }
   .stage .s2 { right: -4%; top: 8rem; rotate: 6deg; }
@@ -158,3 +158,37 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
   html.js .hero .name.rv, .hero h1.rv { transition-duration: 1s; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+/* 小工具示意、外觀三選一、投資卡 */
+.widget { background: #fff7ec; border: 2px solid var(--dark); border-radius: 22px; padding: 12px 14px; }
+.w-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: .8rem; color: var(--a-muted); }
+.w-coin { width: 26px; height: 26px; border-radius: 50%; background: #eda100; color: var(--dark); display: grid; place-items: center; font-weight: 900; }
+.w-big { font-family: var(--display); font-size: 2rem; line-height: 1.2; color: var(--red-deep); }
+.w-sub { font-size: .78rem; color: var(--a-muted); }
+.seg { display: flex; border: 2px solid var(--dark); border-radius: 12px; overflow: hidden; margin: 4px 0 8px; font-size: .78rem; font-weight: 700; }
+.seg span { flex: 1; text-align: center; padding: 6px 2px; border-right: 2px solid var(--dark); }
+.seg span:last-child { border-right: 0; }
+.seg .on { background: var(--dark); color: #fff; }
+.big-n { font-family: var(--display); font-size: 1.5rem; font-weight: 400; }
+.pill-good { background: #d8f3e7; color: var(--a-good); border-radius: 999px; padding: 2px 10px; font-weight: 700; font-size: .78rem; white-space: nowrap; }
+.row.sm { font-size: .78rem; color: var(--a-muted); }
+
+/* 怎麼上線與維護 */
+.ops { position: relative; overflow: clip; background: var(--cream-2); color: var(--dark); padding: clamp(64px, 10vw, 140px) var(--pad); }
+.ops .work-tag { color: var(--red-deep); }
+.ops h2 { font-weight: 900; font-size: clamp(3.2rem, 12vw, 8rem); line-height: .98; margin: 18px 0 24px; }
+.ops .lead { max-width: 44rem; position: relative; z-index: 1; }
+.steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 16px; position: relative; z-index: 1; }
+.steps li { background: #fff; border: 3px solid var(--dark); border-radius: 18px; padding: 18px 20px; box-shadow: 6px 8px 0 var(--dark); }
+.steps b { font-family: var(--display); font-weight: 400; color: var(--red); font-size: 1.1rem; }
+.steps h3 { font-size: 1.15rem; font-weight: 900; margin: 2px 0 6px; }
+.steps p { font-size: .95rem; }
+@media (min-width: 1024px) {
+  .stage .s7 { left: 2%; top: 114rem; rotate: 4deg; }
+  .stage .s8 { right: 0%; top: 124rem; rotate: -4deg; }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
+@media (max-width: 1023px) {
+  .stage .s7 { rotate: -2deg; translate: -3% 0; }
+  .stage .s8 { rotate: 3deg; translate: 4% 0; }
+}
